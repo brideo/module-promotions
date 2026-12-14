@@ -1,0 +1,51 @@
+{
+  "name": "upturnstudio/module-promotions",
+  "description": "Gift promotions on Magento cart price rules: buy X (products, category or attribute spend) get Y free, discounted or at a fixed price, with a choice of gifts, over GraphQL and REST.",
+  "type": "magento2-module",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Brideo",
+      "homepage": "https://brideo.co.uk"
+    }
+  ],
+  "require": {
+    "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
+    "magento/framework": "*",
+    "magento/module-backend": "*",
+    "magento/module-catalog": "*",
+    "magento/module-config": "*",
+    "magento/module-graph-ql": "*",
+    "magento/module-quote": "*",
+    "magento/module-quote-graph-ql": "*",
+    "magento/module-rule": "*",
+    "magento/module-sales": "*",
+    "magento/module-sales-rule": "*",
+    "magento/module-store": "*",
+    "magento/module-ui": "*"
+  },
+  "autoload": {
+    "files": [
+      "registration.php"
+    ],
+    "psr-4": {
+      "UpturnStudio\\Promotions\\": ""
+    }
+  },
+  "homepage": "https://github.com/brideo/module-promotions",
+  "support": {
+    "issues": "https://github.com/brideo/module-promotions/issues",
+    "source": "https://github.com/brideo/module-promotions"
+  },
+  "keywords": [
+    "magento",
+    "magento2",
+    "mage-os",
+    "promotions",
+    "free gift",
+    "buy x get y",
+    "cart price rules",
+    "graphql",
+    "headless"
+  ]
+}

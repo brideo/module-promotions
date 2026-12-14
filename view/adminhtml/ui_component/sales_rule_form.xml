@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * UpturnStudio_Promotions: gift products on the cart price rule form.
+ */
+-->
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <fieldset name="upturn_gifts" sortOrder="35">
+        <settings>
+            <label translate="true">Gift Products</label>
+            <collapsible>true</collapsible>
+            <dataScope>upturn_gift_config</dataScope>
+        </settings>
+        <container name="upturn_gifts_notice" sortOrder="5">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="component" xsi:type="string">Magento_Ui/js/form/components/html</item>
+                    <item name="additionalClasses" xsi:type="string">message message-notice</item>
+                    <item name="content" xsi:type="string" translate="true">
+                        For the "Gift products" actions. Set X under Conditions; gifts (Y) are added as their own cart
+                        lines and only this rule discounts them. Gifts must be simple or virtual products.
+                    </item>
+                </item>
+            </argument>
+        </container>
+        <field name="selection_mode" formElement="select" sortOrder="10">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Gift Selection</label>
+                <dataScope>selection_mode</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="UpturnStudio\Promotions\Model\SelectionMode"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="max_choices" formElement="input" sortOrder="20">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Maximum Gifts the Shopper Can Choose</label>
+                <notice translate="true">Only for "Shopper chooses up to the maximum".</notice>
+                <dataScope>max_choices</dataScope>
+                <validation>
+                    <rule name="validate-digits" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+        <dynamicRows name="gifts" sortOrder="30">
+            <settings>
+                <label translate="true">Gift Products</label>
+                <addButtonLabel translate="true">Add Gift Product</addButtonLabel>
+                <additionalClasses>
+                    <class name="admin__field-wide">true</class>
+                </additionalClasses>
+                <componentType>dynamicRows</componentType>
+                <dndConfig>
+                    <param name="enabled" xsi:type="boolean">false</param>
+                </dndConfig>
+            </settings>
+            <container name="record" component="Magento_Ui/js/dynamic-rows/record">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="isTemplate" xsi:type="boolean">true</item>
+                        <item name="is_collection" xsi:type="boolean">true</item>
+                        <item name="componentType" xsi:type="string">container</item>
+                    </item>
+                </argument>
+                <field name="sku" formElement="input" sortOrder="10">
+                    <settings>
+                        <dataType>text</dataType>
+                        <label translate="true">SKU</label>
+                        <dataScope>sku</dataScope>
+                        <validation>
+                            <rule name="required-entry" xsi:type="boolean">true</rule>
+                        </validation>
+                    </settings>
+                </field>
+                <field name="qty" formElement="input" sortOrder="20">
+                    <settings>
+                        <dataType>text</dataType>
+                        <label translate="true">Qty</label>
+                        <dataScope>qty</dataScope>
+                        <validation>
+                            <rule name="required-entry" xsi:type="boolean">true</rule>
+                            <rule name="validate-greater-than-zero" xsi:type="boolean">true</rule>
+                        </validation>
+                    </settings>
+                </field>
+                <field name="sort_order" formElement="input" sortOrder="30">
+                    <settings>
+                        <dataType>text</dataType>
+                        <label translate="true">Position</label>
+                        <dataScope>sort_order</dataScope>
+                        <validation>
+                            <rule name="validate-digits" xsi:type="boolean">true</rule>
+                        </validation>
+                    </settings>
+                </field>
+                <actionDelete name="action_delete" sortOrder="40"
+                              template="Magento_Backend/dynamic-rows/cells/action-delete">
+                    <settings>
+                        <dataType>text</dataType>
+                        <label translate="true">Actions</label>
+                        <componentType>actionDelete</componentType>
+                    </settings>
+                </actionDelete>
+            </container>
+        </dynamicRows>
+    </fieldset>
+</form>

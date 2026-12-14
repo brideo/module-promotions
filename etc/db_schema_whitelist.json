@@ -1,0 +1,38 @@
+{
+    "upturn_promotions_rule": {
+        "column": {
+            "rule_id": true,
+            "selection_mode": true,
+            "max_choices": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "UPTURN_PROMOTIONS_RULE_RULE_ID_SALESRULE_RULE_ID": true
+        }
+    },
+    "upturn_promotions_rule_gift": {
+        "column": {
+            "gift_id": true,
+            "rule_id": true,
+            "sku": true,
+            "qty": true,
+            "sort_order": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "UPTURN_PROMOTIONS_RULE_GIFT_RULE_ID_SALESRULE_RULE_ID": true,
+            "UPTURN_PROMOTIONS_RULE_GIFT_RULE_ID_SKU": true
+        }
+    },
+    "upturn_promotions_quote_decline": {
+        "column": {
+            "quote_id": true,
+            "rule_id": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "UPTURN_PROMOTIONS_QUOTE_DECLINE_QUOTE_ID_QUOTE_ENTITY_ID": true,
+            "UPTURN_PROMOTIONS_QUOTE_DECLINE_RULE_ID_SALESRULE_RULE_ID": true
+        }
+    }
+}

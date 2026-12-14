@@ -1,0 +1,33 @@
+"""%1"" is not a gift of this promotion.","""%1"" is not a gift of this promotion."
+"""model"" value should be specified","""model"" value should be specified"
+Actions,Actions
+"Add Gift Product","Add Gift Product"
+"Add all gifts automatically","Add all gifts automatically"
+"Add at least one gift product.","Add at least one gift product."
+"Choose at least one gift.","Choose at least one gift."
+"Choose no more than %1 gift(s).","Choose no more than %1 gift(s)."
+Enabled,Enabled
+General,General
+"Gift ""%1"" is not available.","Gift ""%1"" is not available."
+"Gift ""%1"" needs a quantity above 0.","Gift ""%1"" needs a quantity above 0."
+"Gift Products","Gift Products"
+"Gift Promotions","Gift Promotions"
+"Gift Selection","Gift Selection"
+"Gift product ""%1"" does not exist.","Gift product ""%1"" does not exist."
+"Gift product ""%1"" must be a simple or virtual product.","Gift product ""%1"" must be a simple or virtual product."
+"Gift products: fixed price (discount amount is the unit price)","Gift products: fixed price (discount amount is the unit price)"
+"Gift products: free (set gifts below)","Gift products: free (set gifts below)"
+"Gift products: percent off (discount amount is the percent)","Gift products: percent off (discount amount is the percent)"
+"Gift selection mode ""%1"" is not valid.","Gift selection mode ""%1"" is not valid."
+"Maximum Gifts the Shopper Can Choose","Maximum Gifts the Shopper Can Choose"
+"Only for ""Shopper chooses up to the maximum"".","Only for ""Shopper chooses up to the maximum""."
+Position,Position
+Qty,Qty
+"Required parameters ""cart_id"" and ""rule_id"" are missing.","Required parameters ""cart_id"" and ""rule_id"" are missing."
+SKU,SKU
+"Set how many gifts the shopper can choose.","Set how many gifts the shopper can choose."
+"Shopper chooses one gift","Shopper chooses one gift"
+"Shopper chooses up to the maximum","Shopper chooses up to the maximum"
+"The cart does not qualify for promotion %1.","The cart does not qualify for promotion %1."
+"Used when Actions › Apply is one of the ""Gift products"" options. Set what the shopper must buy or spend (X) under Conditions; gifts (Y) are added as separate cart lines and discounted by this rule only. Gifts must be simple or virtual products.","Used when Actions › Apply is one of the ""Gift products"" options. Set what the shopper must buy or spend (X) under Conditions; gifts (Y) are added as separate cart lines and discounted by this rule only. Gifts must be simple or virtual products."
+"When off, gift lines are no longer added and the gift rule types give no discount.","When off, gift lines are no longer added and the gift rule types give no discount."

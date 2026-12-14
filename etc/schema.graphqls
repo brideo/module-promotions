@@ -1,0 +1,79 @@
+# UpturnStudio_Promotions
+
+type Mutation {
+    selectCartPromotionGifts(input: SelectCartPromotionGiftsInput!): SelectCartPromotionGiftsOutput @resolver(class: "UpturnStudio\\Promotions\\Model\\GraphQl\\Resolver\\SelectCartPromotionGifts") @doc(description: "Choose the gifts of a promotion the cart qualifies for, replacing any earlier choice.")
+    declineCartPromotion(input: DeclineCartPromotionInput!): DeclineCartPromotionOutput @resolver(class: "UpturnStudio\\Promotions\\Model\\GraphQl\\Resolver\\DeclineCartPromotion") @doc(description: "Remove a promotion's gifts from the cart and stop them being added again.")
+}
+
+type Cart {
+    available_promotions: [CartPromotion!]! @resolver(class: "UpturnStudio\\Promotions\\Model\\GraphQl\\Resolver\\CartPromotions") @doc(description: "Gift promotions the cart qualifies for. Request it in add-to-cart responses to learn about new gift offers.") @cache(cacheable: false)
+}
+
+interface CartItemInterface {
+    promotion: CartItemPromotion @resolver(class: "UpturnStudio\\Promotions\\Model\\GraphQl\\Resolver\\CartItemPromotion") @doc(description: "The promotion that added this line as a gift; null for a normal line.")
+}
+
+input SelectCartPromotionGiftsInput @doc(description: "The gifts to choose for a promotion.") {
+    cart_id: String! @doc(description: "The masked cart ID.")
+    rule_id: Int! @doc(description: "The promotion's `CartPromotion.rule_id`.")
+    skus: [String!]! @doc(description: "SKUs from the promotion's `options`: one for SINGLE, up to `max_choices` for MULTIPLE.")
+}
+
+type SelectCartPromotionGiftsOutput @doc(description: "The cart after choosing gifts.") {
+    cart: Cart! @doc(description: "The updated cart.")
+}
+
+input DeclineCartPromotionInput @doc(description: "The promotion to decline.") {
+    cart_id: String! @doc(description: "The masked cart ID.")
+    rule_id: Int! @doc(description: "The promotion's `CartPromotion.rule_id`.")
+}
+
+type DeclineCartPromotionOutput @doc(description: "The cart after declining a promotion.") {
+    cart: Cart! @doc(description: "The updated cart.")
+}
+
+type CartPromotion @doc(description: "A gift promotion the cart qualifies for.") {
+    rule_id: Int! @doc(description: "The cart price rule ID.")
+    label: String! @doc(description: "The promotion label for the store.")
+    status: CartPromotionStatus! @doc(description: "Whether the gifts are in the cart, waiting for a choice or declined.")
+    action: CartPromotionAction! @doc(description: "How the gifts are priced.")
+    value: Float! @doc(description: "Percent off for PERCENT, the unit price for FIXED_PRICE, 0 for FREE.")
+    selection_mode: CartPromotionSelectionMode! @doc(description: "How the shopper gets the gifts.")
+    max_choices: Int @doc(description: "Most gifts the shopper can choose: 1 for SINGLE, the limit for MULTIPLE, null for ALL.")
+    options: [CartPromotionGiftOption!]! @doc(description: "The gift products on offer.")
+}
+
+type CartPromotionGiftOption @doc(description: "A gift product on offer.") {
+    sku: String! @doc(description: "The product SKU.")
+    name: String! @doc(description: "The product name.")
+    quantity: Float! @doc(description: "The quantity given.")
+    original_price: Money! @doc(description: "The unit price before the promotion.")
+    promo_price: Money! @doc(description: "The unit price after the promotion.")
+    is_salable: Boolean! @doc(description: "Whether the product can be added now.")
+    is_selected: Boolean! @doc(description: "Whether this gift is in the cart.")
+    image_url: String @doc(description: "The product's small image URL.")
+}
+
+type CartItemPromotion @doc(description: "Marks a cart line as a promotion gift.") {
+    rule_id: Int! @doc(description: "The cart price rule that added the line.")
+    label: String! @doc(description: "The promotion label.")
+    original_price: Money! @doc(description: "The unit price before the promotion.")
+}
+
+enum CartPromotionStatus @doc(description: "The state of a promotion on the cart.") {
+    APPLIED @doc(description: "The gifts are in the cart.")
+    AWAITING_CHOICE @doc(description: "The shopper must choose gifts with `selectCartPromotionGifts`.")
+    DECLINED @doc(description: "The shopper removed the gifts; they can still choose them again.")
+}
+
+enum CartPromotionAction @doc(description: "How a promotion prices its gifts.") {
+    FREE @doc(description: "Gifts are free.")
+    PERCENT @doc(description: "Gifts are `value` percent off.")
+    FIXED_PRICE @doc(description: "Gifts cost `value` each.")
+}
+
+enum CartPromotionSelectionMode @doc(description: "How the shopper gets a promotion's gifts.") {
+    ALL @doc(description: "Every gift is added automatically.")
+    SINGLE @doc(description: "The shopper chooses one gift.")
+    MULTIPLE @doc(description: "The shopper chooses up to `max_choices` gifts.")
+}

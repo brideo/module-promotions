@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<ruleset name="UpturnStudio Promotions">
+    <description>Magento 2 coding standard for UpturnStudio_Promotions.</description>
+    <file>.</file>
+    <arg name="extensions" value="php,phtml,graphqls/GraphQL,less/CSS,xml,js"/>
+    <arg name="colors"/>
+    <arg value="sp"/>
+    <exclude-pattern>*/Test/*</exclude-pattern>
+    <rule ref="Magento2"/>
+</ruleset>

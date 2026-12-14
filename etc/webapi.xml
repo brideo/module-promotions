@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <!-- Customer cart -->
+    <route url="/V1/carts/mine/promotions" method="GET">
+        <service class="UpturnStudio\Promotions\Api\PromotionManagementInterface" method="getList"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="cartId" force="true">%cart_id%</parameter>
+        </data>
+    </route>
+    <route url="/V1/carts/mine/promotions/:ruleId/gifts" method="POST">
+        <service class="UpturnStudio\Promotions\Api\PromotionManagementInterface" method="selectGifts"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="cartId" force="true">%cart_id%</parameter>
+        </data>
+    </route>
+    <route url="/V1/carts/mine/promotions/:ruleId" method="DELETE">
+        <service class="UpturnStudio\Promotions\Api\PromotionManagementInterface" method="decline"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="cartId" force="true">%cart_id%</parameter>
+        </data>
+    </route>
+
+    <!-- Guest cart (masked ID) -->
+    <route url="/V1/guest-carts/:cartId/promotions" method="GET">
+        <service class="UpturnStudio\Promotions\Api\GuestPromotionManagementInterface" method="getList"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <route url="/V1/guest-carts/:cartId/promotions/:ruleId/gifts" method="POST">
+        <service class="UpturnStudio\Promotions\Api\GuestPromotionManagementInterface" method="selectGifts"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <route url="/V1/guest-carts/:cartId/promotions/:ruleId" method="DELETE">
+        <service class="UpturnStudio\Promotions\Api\GuestPromotionManagementInterface" method="decline"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+</routes>

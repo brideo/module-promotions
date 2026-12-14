@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="salesrule_rule_save_after">
+        <observer name="upturnstudio_promotions_save_rule_gift_config"
+                  instance="UpturnStudio\Promotions\Observer\SaveRuleGiftConfigObserver"/>
+    </event>
+    <event name="sales_quote_remove_item">
+        <observer name="upturnstudio_promotions_record_decline"
+                  instance="UpturnStudio\Promotions\Observer\RecordDeclineObserver"/>
+    </event>
+</config>

@@ -1,0 +1,16 @@
+includes:
+    - ../../../../dev/tests/static/testsuite/Magento/Test/Php/_files/phpstan/phpstan.neon
+parameters:
+    level: 6
+    paths:
+        - .
+    excludePaths:
+        - Test/*
+        - view/*
+    treatPhpDocTypesAsCertain: false
+    # Extension attribute interfaces and factories are generated; regenerate them before analysing.
+    scanDirectories:
+        - ../../../../generated/code
+    ignoreErrors:
+        # Magento's own interfaces use bare arrays.
+        - '#no value type specified in iterable type array#'

@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="UpturnStudio\Promotions\Api\PromotionManagementInterface"
+                type="UpturnStudio\Promotions\Model\PromotionManagement"/>
+    <preference for="UpturnStudio\Promotions\Api\GuestPromotionManagementInterface"
+                type="UpturnStudio\Promotions\Model\GuestPromotionManagement"/>
+    <preference for="UpturnStudio\Promotions\Api\Data\CartPromotionInterface"
+                type="UpturnStudio\Promotions\Model\Data\CartPromotion"/>
+    <preference for="UpturnStudio\Promotions\Api\Data\GiftOptionInterface"
+                type="UpturnStudio\Promotions\Model\Data\GiftOption"/>
+    <preference for="UpturnStudio\Promotions\Api\Data\PromoItemInterface"
+                type="UpturnStudio\Promotions\Model\Data\PromoItem"/>
+    <preference for="UpturnStudio\Promotions\Api\Data\RuleGiftConfigInterface"
+                type="UpturnStudio\Promotions\Model\Data\RuleGiftConfig"/>
+    <preference for="UpturnStudio\Promotions\Api\Data\RuleGiftInterface"
+                type="UpturnStudio\Promotions\Model\Data\RuleGift"/>
+
+    <!-- Gift actions: discount calculators -->
+    <type name="Magento\SalesRule\Model\Rule\Action\Discount\CalculatorFactory">
+        <arguments>
+            <argument name="discountRules" xsi:type="array">
+                <item name="upturn_gift_free" xsi:type="string">
+                    UpturnStudio\Promotions\Model\Rule\Action\Discount\Free
+                </item>
+                <item name="upturn_gift_percent" xsi:type="string">
+                    Magento\SalesRule\Model\Rule\Action\Discount\ByPercent
+                </item>
+                <item name="upturn_gift_fixed_price" xsi:type="string">
+                    UpturnStudio\Promotions\Model\Rule\Action\Discount\FixedPrice
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Gift actions: rule admin, REST and conditions -->
+    <type name="Magento\SalesRule\Model\Rule\Action\SimpleActionOptionsProvider">
+        <plugin name="upturnstudio_promotions_add_action_options"
+                type="UpturnStudio\Promotions\Plugin\SalesRule\AddActionOptionsPlugin" sortOrder="10"/>
+    </type>
+    <type name="Magento\SalesRule\Model\Rule\DataProvider">
+        <plugin name="upturnstudio_promotions_form_data"
+                type="UpturnStudio\Promotions\Plugin\SalesRule\FormDataProviderPlugin" sortOrder="10"/>
+    </type>
+    <type name="Magento\SalesRule\Api\RuleRepositoryInterface">
+        <plugin name="upturnstudio_promotions_rule_repository"
+                type="UpturnStudio\Promotions\Plugin\SalesRule\RuleRepositoryPlugin" sortOrder="10"/>
+    </type>
+    <type name="Magento\SalesRule\Model\Rule\Condition\Product\Combine">
+        <plugin name="upturnstudio_promotions_restrict_actions_to_gift_lines"
+                type="UpturnStudio\Promotions\Plugin\SalesRule\RestrictActionsToGiftLinesPlugin" sortOrder="10"/>
+    </type>
+    <type name="Magento\SalesRule\Model\Rule\Condition\Product">
+        <plugin name="upturnstudio_promotions_exclude_gift_lines_from_conditions"
+                type="UpturnStudio\Promotions\Plugin\SalesRule\ExcludeGiftLinesFromConditionsPlugin" sortOrder="10"/>
+    </type>
+
+    <!-- Cart and order -->
+    <type name="Magento\Quote\Api\CartRepositoryInterface">
+        <plugin name="upturnstudio_promotions_sync_gift_lines"
+                type="UpturnStudio\Promotions\Plugin\Quote\SyncGiftLinesPlugin" sortOrder="100"/>
+    </type>
+    <type name="Magento\Quote\Model\Quote\Item\ToOrderItem">
+        <plugin name="upturnstudio_promotions_copy_promo_to_order_item"
+                type="UpturnStudio\Promotions\Plugin\Quote\CopyPromoToOrderItemPlugin" sortOrder="10"/>
+    </type>
+</config>
